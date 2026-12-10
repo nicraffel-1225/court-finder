@@ -350,3 +350,59 @@ arbitrary single venue's own forecast. Streams in the same way a venue's own slo
 small `Suspense` boundary around just the day strip (`DayStripSection` in `app/page.tsx`)
 means the day buttons appear immediately and the weather line fills in once that (shared,
 cached) request resolves, rather than the whole page waiting on it.
+
+## 9 December 2026: badminton launches link-only, with postcodes placed by district
+
+Working through `docs/briefs/badminton.md`. The Step 1 feed check is in `docs/data-sources.md`:
+
+- Better lists badminton as proper FacilityUse + Slot items. That gate passes.
+- Neither Better's nor Everyone Active's slot feed can be read live on each page load within
+  our politeness rules. That would take roughly 200–350 requests per load.
+- Better's feed also may not record bookings at all.
+
+Nic's decisions:
+
+- **Badminton is link-only for now.** Every in-area badminton venue gets a link to its own
+  booking page, with no live times. A scheduled snapshot of the feeds (which would partly
+  reverse the 10 November "no ingestion" decision) stays an option for later. It would need its
+  own plan.
+- **Postcodes are placed by district, using a built-in table** (`config/outcodes.json`, ONS
+  data via postcodes.io, fetched once by hand). Nothing a visitor types goes to an outside
+  service.
+- **A postcode sorts venues nearest first.** It doesn't hide any venue.
+
+**Step 3, link-only badminton venues.** I loaded each booking page once by hand (13 added; the
+list and the venues left out are in `docs/coverage-check.md`). Findings worth remembering:
+
+- **Shene** is now booked through Better (the council's page links there), but it isn't in
+  Better's open data. On 9 Dec its badminton page said social sessions were paused while the
+  sports hall floor is repaired.
+- **Putney Leisure Centre** doesn't offer badminton.
+- **The brief's Everyone Active rule.** The brief said to add Everyone Active centres as
+  link-only only if they had no open feed. They do have one, but it can't be read live, so they
+  go in as link-only anyway, along with all the other badminton venues.
+- **Willesden's open data has latitude and longitude swapped.** Its real point is about 250 m
+  inside the area.
+
+**Brief done (Steps 4–6).**
+- **What changed:**
+  - added badminton;
+  - padel moved to its own page;
+  - `/` is now a three-sport picker;
+  - coverage is limited to West London from Ealing to Hyde Park (north of the river, up to
+    Queen's Park/Kensal Rise), plus Putney, Barnes and Richmond, stored as a polygon in
+    `config/coverage-area.json`.
+- **No live badminton source yet.** Better's open feed lists badminton but can't be read live
+  (see above), so every badminton venue is link-only for now. No scraping.
+- **Old links still work.** A link to the old tennis homepage with parameters (e.g.
+  `/?postcode=W4&day=…`) redirects to `/tennis` with the same parameters.
+- **Small choices made while building:**
+  - The tennis headline keeps its old wording ("Next free court near …").
+  - Padel and badminton show a plain empty state, since neither has a live venue yet.
+  - Badminton pages show no weather, because it's an indoor sport.
+  - The brief's live-slot badminton details wait for a live badminton source: "from £x"
+    prices, the members note, and one row per venue for generic court names.
+  - The Better rules line and court counts already show on the link-only cards.
+- **Credits:** the postcode district data (ONS, Open Government Licence) is credited in the
+  footer whenever a postcode is used. There's no new OpenActive feed on the site, so there's no
+  OpenActive credit yet.

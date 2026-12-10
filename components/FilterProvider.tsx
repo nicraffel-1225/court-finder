@@ -60,8 +60,18 @@ interface FilterContextValue {
 
 const FilterContext = createContext<FilterContextValue | null>(null);
 
-export function FilterProvider({ days, children }: { days: string[]; children: ReactNode }) {
-  const [selectedDay, setSelectedDay] = useState(days[0]);
+export function FilterProvider({
+  days,
+  initialDay,
+  children,
+}: {
+  days: string[];
+  // From a "?day=2026-12-12" link (or the sport switch). Ignored unless it's
+  // one of the 8 days the page actually loaded.
+  initialDay?: string;
+  children: ReactNode;
+}) {
+  const [selectedDay, setSelectedDay] = useState(initialDay && days.includes(initialDay) ? initialDay : days[0]);
   const [selectedWindow, setSelectedWindow] = useState<TimeWindow>("any");
   const [registry, setRegistry] = useState<Record<string, CourtSlot[]>>({});
 

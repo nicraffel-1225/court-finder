@@ -1,10 +1,17 @@
 # London Court Finder: instructions for Claude Code
 
 ## What this is
-A personal website (Nic's own use): a short list of named tennis/padel courts near him, with
-free slots fetched live each time the page loads, and a click-through to the official booking
-page. We show availability only. We never book, hold or resell courts, and never log in on
+A personal website (Nic's own use): a short list of named tennis, padel and badminton courts
+near him, with free slots fetched live each time the page loads, and a click-through to the
+official booking page. `/` is a sport picker; `/tennis`, `/padel` and `/badminton` are the same
+finder (`components/Finder.tsx`) for each sport. Badminton and padel are link-only for now (see
+docs/decisions.md, 9 December 2026). We show availability only. We never book, hold or resell courts, and never log in on
 anyone's behalf.
+
+Coverage is one area for every sport: West London from Ealing to Hyde Park (north of the
+river, up to Queen's Park / Kensal Rise), plus Putney, Barnes and Richmond. It's a polygon in
+`config/coverage-area.json`; widen it there, not in code. A typed postcode is placed by its
+district using `config/outcodes.json` (no outside lookup).
 
 This isn't a citywide "any postcode in London" search — see docs/decisions.md,
 10 November 2026, for why that was dropped in favour of this smaller, simpler design.
@@ -24,6 +31,9 @@ Explain what changed in plain English and say exactly how to check it by hand.
 1. One small module per provider in lib/courts/ (e.g. lta.ts, proagenda.ts), each outputting
    the shared `CourtVenue`/`CourtSlot` shape in lib/courts/types.ts. Nothing outside that
    module knows the provider's own JSON/HTML format.
+1a. Pages get venues only through lib/courts/registry.ts (`liveVenuesFor(sport)`,
+   `linkOnlyVenuesFor(sport)`), which always take a sport and always apply the coverage area.
+   A new live venue is added there; a new link-only venue in linkOnly.ts.
 2. A venue we can't read live (blocked by robots.txt, no usable feed, etc.) goes in
    lib/courts/linkOnly.ts instead: shown with a link to check and book directly, no live times.
 3. Store times in UTC internally and display them in Europe/London. Naive local timestamps

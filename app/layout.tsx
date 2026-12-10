@@ -11,7 +11,7 @@ const archivo = Archivo({
 
 export const metadata: Metadata = {
   title: "Court Finder",
-  description: "Find nearby tennis and padel courts with free slots in London.",
+  description: "Find a free tennis, padel or badminton court in West London.",
 };
 
 export default function RootLayout({
