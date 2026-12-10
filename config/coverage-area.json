@@ -1,0 +1,11 @@
+{
+  "_about": "The one area every sport is limited to (docs/briefs/badminton.md, 9 Dec 2026): West London from Ealing to Hyde Park, north of the Thames, up to Queen's Park / Kensal Rise, plus Putney, Barnes and Richmond. Each point is [longitude, latitude], clockwise from the north-west corner; the last point repeats the first. To widen the area, edit these points; no code change needed. Refined from the brief's starting points on 9 Dec 2026 so Hanwell (W7) and Queen's Park (NW6) fall inside and St John's Wood (NW8, east of Maida Vale/Edgware Road) falls outside.",
+  "name": "West London, plus Putney, Barnes and Richmond",
+  "polygon": [
+    [-0.345, 51.525], [-0.215, 51.545], [-0.190, 51.548], [-0.178, 51.530],
+    [-0.159, 51.513], [-0.152, 51.503], [-0.150, 51.486], [-0.172, 51.482],
+    [-0.188, 51.467], [-0.200, 51.462], [-0.205, 51.450], [-0.230, 51.440],
+    [-0.255, 51.447], [-0.290, 51.447], [-0.305, 51.452], [-0.315, 51.465],
+    [-0.312, 51.480], [-0.315, 51.487], [-0.345, 51.497], [-0.345, 51.525]
+  ]
+}
