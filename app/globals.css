@@ -562,6 +562,62 @@ button:focus-visible {
   background: var(--taken);
 }
 
+/* ---- Collapsed summary row: one box per hour, "3 courts" free ---- */
+.cell--summary,
+.summary-toggle {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+.cell--summary {
+  width: 100%;
+}
+
+.venue-name-toggle {
+  background: none;
+  padding: 0;
+  color: inherit;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+.venue-name-toggle:hover {
+  text-decoration: underline;
+}
+
+.summary-toggle {
+  background: none;
+  padding: 0;
+  color: var(--court);
+  font-weight: 650;
+  font-size: 0.9rem;
+  text-align: left;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-toggle:hover {
+  text-decoration: underline;
+}
+
+.summary-toggle-arrow {
+  display: inline-block;
+  width: 1em;
+}
+
+.summary-row {
+  margin-bottom: 0;
+}
+
+.court-detail:not([hidden]) {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--rule);
+}
+
 .cell--past {
   border: 1px dashed var(--rule);
   background: transparent;
@@ -741,6 +797,26 @@ button:focus-visible {
 
   .phone-time-button:hover {
     background: var(--ball-hover);
+  }
+
+  .phone-summary-button {
+    font: inherit;
+    font-weight: 650;
+    border: none;
+    cursor: pointer;
+    height: auto;
+    min-height: 52px;
+    padding: 6px 14px;
+  }
+
+  .phone-summary-count {
+    font-size: 0.8rem;
+    line-height: 1.2;
+  }
+
+  .phone-summary-toggle {
+    margin-top: 12px;
+    min-height: 44px;
   }
 
   .venue-phone-link {

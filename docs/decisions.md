@@ -406,3 +406,18 @@ list and the venues left out are in `docs/coverage-check.md`). Findings worth re
 - **Credits:** the postcode district data (ONS, Open Government Licence) is credited in the
   footer whenever a postcode is used. There's no new OpenActive feed on the site, so there's no
   OpenActive credit yet.
+
+## 15 December 2026: venues collapse to one summary row, with courts on request
+
+Nic asked for a shorter page that's easier to scroll to the venues he cares about.
+
+- **Collapsed by default.** Each venue now shows one summary row: a box per hour with how many
+  courts are free then, plus that hour's temperature and chance of rain (no weather for
+  badminton). An hour with nothing free is a grey "taken" box.
+- **Expands on click.** Clicking the venue name, "Show N courts" or any summary box opens the
+  full court-by-court grid underneath, and clicking again closes it. Each venue opens on its
+  own. The page doesn't remember which venues were open after a reload.
+- **Summary boxes don't book.** A summary box opens the venue. Booking still happens from a
+  court's own box or the "Open …" link.
+- **Phone:** the same idea. Each summary button shows time, courts free and weather.
+- No change to fetching: the summary is worked out from data already on the page.
